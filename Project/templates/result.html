@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Table to Excel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3fa;
+            margin: 0;
+            padding: 20px;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.09);
+        }
+
+        h1, h2 { color: #2457a7; }
+
+        h1 { text-align: center; }
+
+        .summary, .report {
+            background: #eaf2ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .table-box {
+            margin: 25px 0;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #2457a7;
+            color: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f6fc;
+        }
+
+        .select-label {
+            display: block;
+            margin: 12px 0;
+            font-weight: bold;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: #16834a;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 25px;
+            color: #2457a7;
+            text-decoration: none;
+        }
+
+        .report-item {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .warning { color: #a15c00; }
+
+        @media(max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>PDF Table to Excel</h1>
+
+    <div class="summary">
+        <strong>
+            Successfully detected {{ tables|length }} table(s)!
+        </strong>
+    </div>
+
+    {% if tables %}
+
+    <form action="/download" method="POST">
+
+        <p><strong>Select the tables you want to export:</strong></p>
+
+        {% for item in tables %}
+
+        <div class="table-box">
+
+            <h2>Table {{ loop.index }}</h2>
+
+            <p>Source PDF Page: {{ item.page }}</p>
+
+            <label class="select-label">
+                <input
+                    type="checkbox"
+                    name="selected_tables"
+                    value="{{ loop.index0 }}"
+                    checked
+                >
+                Select this table for Excel
+            </label>
+
+            <table>
+
+                {% for row in item.data %}
+                <tr>
+                    {% for cell in row %}
+                    <td>{{ cell if cell is not none else "" }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        {% endfor %}
+
+        <div style="text-align:center; margin-top:25px;">
+            <button type="submit" class="download-btn">
+                Download Selected Tables as Excel
+            </button>
+        </div>
+
+    </form>
+
+    {% else %}
+
+    <div class="report">
+        <strong>No tables were detected in this PDF.</strong>
+    </div>
+
+    {% endif %}
+
+    <h2>Page Inspection Report</h2>
+
+    <div class="report">
+
+        {% for report in page_reports %}
+
+        <div class="report-item">
+            <strong>Page {{ report.page }}:</strong>
+            <span class="{% if 'scanned' in report.status %}warning{% endif %}">
+                {{ report.status }}
+            </span>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="/" class="back-link">Upload Another PDF</a>
+
+</div>
+
+</body>
+</html>

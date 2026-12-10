@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Table to Excel Converter</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3fa;
+            margin: 0;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.09);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2457a7;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #607080;
+            line-height: 1.6;
+        }
+
+        .upload-box {
+            margin-top: 30px;
+            padding: 35px 20px;
+            border: 2px dashed #9bb8e5;
+            border-radius: 12px;
+            background: #f7faff;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin: 15px auto;
+            max-width: 100%;
+        }
+
+        button {
+            background: #2457a7;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #163d78;
+        }
+
+        .features {
+            margin-top: 30px;
+            color: #607080;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 25px 15px;
+                margin: 25px auto;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>PDF Table to Excel Converter</h1>
+
+        <p>
+            Easily upload your PDF file, extract tables,
+            and convert them into an Excel spreadsheet.
+        </p>
+
+        <form action="/upload" method="POST"
+        enctype="multipart/form-data">
+
+            <div class="upload-box">
+
+                <h3>Upload Your PDF File</h3>
+
+                <input type="file"
+                name="pdf_file"
+                accept=".pdf,application/pdf"
+                required>
+
+                <br>
+
+                <button type="submit">
+                    Extract Tables
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="features">
+            <p>✓ Easy PDF Upload</p>
+            <p>✓ Automatic Table Extraction</p>
+            <p>✓ Excel File Download</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select PDF Pages</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3fa;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #2457a7;
+        }
+
+        .pages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        label {
+            background: #eaf2ff;
+            padding: 12px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #2457a7;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Select Pages to Inspect</h2>
+
+    <p>Your PDF contains {{ page_count }} page(s).</p>
+
+    <form action="/extract" method="POST">
+
+        <input type="hidden" name="token" value="{{ token }}">
+
+        <div class="pages">
+
+            {% for page in range(1, page_count + 1) %}
+
+            <label>
+                <input type="checkbox" name="pages"
+                       value="{{ page }}" checked>
+                Page {{ page }}
+            </label>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="submit">Extract Selected Pages</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
